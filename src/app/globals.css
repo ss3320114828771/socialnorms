@@ -1,26 +1,59 @@
-@import "tailwindcss";
+tailwind base
+tailwind components
+tailwind utilities
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Dynamic Background Colors */
+  --background: 0 0% 100%; /* HSL for white */
+  --foreground: 0 0% 9%;   /* HSL for dark gray */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 93%;
   }
 }
 
+/* Base Body Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* --- ADVANCED HSL ANIMATION --- */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-bg {
+  /* Poly-colored HSL gradient */
+  background: linear-gradient(-45deg, 
+    hsl(200, 80%, 40%), 
+    hsl(280, 70%, 40%), 
+    hsl(340, 80%, 40%), 
+    hsl(160, 70%, 40%));
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  min-height: 100vh;
+}
+
+/* --- GLASSMORPHISM UI --- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Mobile Responsive Utility */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
